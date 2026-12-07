@@ -58,7 +58,12 @@ Copy-Item -Path (Join-Path $RepoRoot "app\.output\public") -Destination (Join-Pa
 # Prune cache/test files and verify no developer .env or API key leaked
 Get-ChildItem $StageDir -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
 if (Test-Path (Join-Path $StageDir ".env")) { throw "ERROR: .env must never be bundled!" }
-$LeakHits = Get-ChildItem -Path $StageDir -Recurse -File | Select-String -Pattern "\bsk-(?:proj-)?[A-Za-z0-9]{20,}" -ErrorAction SilentlyContinue
+# Scan everything this project puts in the bundle (launcher, shared code, services, settings, pages).
+# The Python runtime and the PyPI packages under pkgs\ are third-party downloads that cannot hold the
+# developer's key; LiteLLM, for one, ships placeholder keys like "sk-1234..." in its docstrings.
+$LeakHits = Get-ChildItem -Path $StageDir -Recurse -File |
+    Where-Object { -not $_.FullName.StartsWith($PkgRoot) -and -not $_.FullName.StartsWith($PyStage) } |
+    Select-String -Pattern "\bsk-(?:proj-)?[A-Za-z0-9]{20,}|\bAIza[0-9A-Za-z_-]{30,}" -ErrorAction SilentlyContinue
 if ($LeakHits) { throw "ERROR: Potential API key detected in Windows bundle!" }
 
 Write-Host "5/6 Building native AIArcade.exe launcher stub..."

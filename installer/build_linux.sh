@@ -14,7 +14,8 @@ mkdir -p "$APPDIR/usr/bin" "$REPO_ROOT/installer/Output"
 
 echo "2/5 Installing standalone Python 3.12 runtime into AppDir..."
 uv python install 3.12 --install-dir "$REPO_ROOT/build/py_linux"
-FOUND_PY="$(find "$REPO_ROOT/build/py_linux" -type f -name 'python3' | head -n 1)"
+# In uv's standalone runtime, bin/python3 is a symlink to python3.12, so match links as well as files.
+FOUND_PY="$(find "$REPO_ROOT/build/py_linux" \( -type f -o -type l \) -path '*/bin/python3' | head -n 1)"
 if [ -z "$FOUND_PY" ]; then
   echo "ERROR: Could not locate standalone Python 3.12 runtime." >&2
   exit 1
@@ -45,7 +46,11 @@ if [ -e "$APPDIR/usr/bin/.env" ]; then
   echo "ERROR: .env must never be bundled!" >&2
   exit 1
 fi
-if grep -rnIP "(?<![A-Za-z0-9_-])sk-(proj-)?[A-Za-z0-9]{20,}" "$APPDIR/usr/bin/"; then
+# Scan everything this project puts in the bundle (launcher, shared code, services, settings, pages).
+# The Python runtime and the PyPI packages under pkgs/ are third-party downloads that cannot hold the
+# developer's key; LiteLLM, for one, ships placeholder keys like "sk-1234..." in its docstrings.
+if grep -rnIP --exclude-dir=pkgs --exclude-dir=python \
+    "(?<![A-Za-z0-9_-])(sk-(proj-)?[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,})" "$APPDIR/usr/bin/"; then
   echo "ERROR: Potential API key detected in Linux bundle!" >&2
   exit 1
 fi

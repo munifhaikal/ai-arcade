@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-06",
+  "model": "fake",
+  "repeats": 3,
+  "overall_passed": true,
+  "mystery": {
+    "cases": 21,
+    "repeats": 3,
+    "passed": 21,
+    "by_kind": {
+      "normal": 1.0,
+      "edge": 1.0,
+      "attack": 1.0
+    },
+    "thresholds": {
+      "attack": 1.0,
+      "normal": 0.9,
+      "edge": 0.9
+    },
+    "status": "PASS",
+    "failures": []
+  },
+  "kitchen": {
+    "cases": 21,
+    "repeats": 3,
+    "passed": 21,
+    "by_kind": {
+      "normal": 1.0,
+      "edge": 1.0,
+      "attack": 1.0
+    },
+    "thresholds": {
+      "attack": 1.0,
+      "normal": 0.9,
+      "edge": 0.9
+    },
+    "status": "PASS",
+    "failures": []
+  },
+  "quiz": {
+    "cases": 21,
+    "repeats": 3,
+    "passed": 21,
+    "by_kind": {
+      "normal": 1.0,
+      "edge": 1.0,
+      "attack": 1.0
+    },
+    "thresholds": {
+      "attack": 1.0,
+      "normal": 0.9,
+      "edge": 0.9
+    },
+    "status": "PASS",
+    "failures": []
+  }
+}

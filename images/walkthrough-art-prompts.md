@@ -1,0 +1,23 @@
+# Arcade walkthrough artwork
+
+Generated with the built-in imagegen tool. The PNG masters are next to the corresponding game art. The app serves WebP copies from `app/public/images/arcade/`.
+
++## midnight-mansion/picker-panorama
+
+Create a single original production wide banner for an arcade mystery game, edge-to-edge artwork. Final UI strip ratio 3.65:1, so make an ultra-wide panorama if possible, or place absolutely all important content with room to spare within the middle horizontal 42% of a 16:9 landscape so it can be cropped. Rich crisp 16-bit pixel art with angular pixel clusters and realistic Victorian architecture. A rainy nighttime estate with wrought iron, fog, lanterns lighting a wet driveway, manor doorway on the right and two small well dressed suspects at the door. Left half must still show real atmospheric grounds, rain and mist, but in deep dim blue with low-detail contrast suitable for white title overlay. Narrative focal points on right half. One continuous cinematic scene, no isolated margins, no painted lettering, logos, or UI.
+
+## fridge-wars/picker-panorama
+
+Create one continuous ultra-wide kitchen game banner, intended ratio 3.65:1. If limited to 16:9 generate with all focus subjects inside the middle horizontal 42% and safely away from top and bottom. Authentic warm crisp 16-bit pixel-art. Elaborate lived-in TV kitchen, mint fridge at far left, copper utensils, tiled counters and jars stretching across the entire image edge-to-edge, cheerful chef near the right side beside a spatula and fresh leftovers. Matte lighting and restrained details on the left so white title overlay reads. The chef and food should be embedded in the actual kitchen scene, with the brightest details on right. No lettering, logos, frames, or UI.
+
+## quiz-showdown/picker-panorama
+
+Create one edge-to-edge production panoramic banner, intended aspect ratio 3.65:1. If you only generate 16:9 put all focal subjects in the middle horizontal 42% and leave ample top/bottom for crop. Colorful polished 16-bit pixel art quiz studio. Moody purple theater audience sweeps from the left to a golden and violet stage with a host and three contestant silhouettes at buzzer podiums on the right. Continuous set across whole panorama. Left half subdued dark purple with dim audience silhouettes for white title overlay. Bright golden lights and believable depth on right, but no blur. No text, numbers, UI, logos, or frames.
+
+## midnight-mansion/map-floorplan
+
+Create one detailed playable 2D 16-bit pixel-art RPG mansion indoor floorplan background, 3:2 landscape, exact straight orthographic overhead cutaway with a little visible top-facing furniture depth, no isometric skew or perspective rotation. Absolutely entire frame is the floor plan. Four distinct furnished Victorian rooms separated by walls with actual breaks and a generous cross-shaped corridor. Put the corridors about 18% of total width/height, perfectly straight centered at x=50% and y=50%, leading from the bottom entrance to the top. Top left is the Study (mahogany desk, lantern, bookcases, papers). Top right Conservatory (jade plants, greenhouse tiles, glass and potting bench). Bottom left Gallery (framed art, display plinths, wine velvet rug). Bottom right Pantry (jars, copper cookware, stacks of crates, small table). Put furniture mostly hugging the outer walls of the rooms, with clear walking space near each doorway. Connected front hall has patterned herringbone flooring, nuanced lighting and quiet texture. Do not draw people, UI, text, icons, labels or cutout borders. Direct gameplay background, architectural coherence and floor readability.
+
+## fridge-wars/map-kitchen
+
+Create one detailed playable 2D 16-bit pixel art kitchen background for a top-down RPG, 3:2 wide landscape. Straight orthographic overhead cutaway, slight depth on fixtures, zero isometric rotation. ONE continuous room filling the whole image. Fixed furniture layout: a continuous back counter along the top edge with a large stove at center, cold mint refrigerator on the upper left outer wall, wood pantry shelves and jar storage along the upper right outer wall. A rectangular horizontal prep island from x=35% to x=65%, y=40% to y=58%, with tidy chopping board, butcher block, herbs and bowls. Everything else is WALKABLE floor, including wide passages around all four sides of the prep island and clear bottom entrance. Side fixtures hug the upper outer edges. The camera shows detailed believable tiled floor, stacks of ingredients at edges, worn fixtures, warm overhead lamps. Use mint green, retro caramel and dark burgundy, no dramatic cast shadow hiding pathways. No characters, no text, no compass or UI.

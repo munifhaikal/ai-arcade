@@ -1,0 +1,23 @@
+# AI Arcade submission readiness
+
+Review date 5 December 2026. Sources are the Week 6 Student Brief, especially sections 4 and 6–11, and the Backend Logic Handout. The app and hand-in materials are in progress.
+
+| Assessment area | Evidence in this checkout | Remaining hand-in work |
+| --- | --- | --- |
+| Three games and Nuxt 4 arcade | LangChain/LangGraph Mansion, CrewAI Fridge Wars, Google ADK Quiz Showdown, accounts, and separate Champion Boards. See [README.md](README.md) and [ARCHITECTURE.md](ARCHITECTURE.md). | Verify a clean-clone demo and a packaged install. |
+| Server rules and isolation | Game limits, protected gateway, owner checks, Python verdicts and scoring, allergen checks, isolated prompts, and safety tests are present. See [HARNESS.md](HARNESS.md). | Done 7 Dec 2026: a daily model-token budget per player is reserved before every model call in all three games (including Kitchen background jobs and the parallel Quiz panel), proven by unit tests and a live Practice-mode stack check. See [HARNESS.md](HARNESS.md) section 3. |
+| Model-agnostic setup | Shared provider configuration supports Practice, OpenAI, Gemini's compatible endpoint, and a custom OpenAI-compatible URL. Each game was exercised against a mock compatible endpoint. | Record a live second-provider run with its own key if the instructor expects deployment evidence for two providers. |
+| Observability | Structured server logs and call recorder. A real gameplay trace reached self-hosted Langfuse (`docs/evidence/langfuse_gameplay_trace_2026-12-07.json`, metadata only). Opt-in private prompt-and-reply capture is proven against the separate `ai-arcade-private` project with redaction (`docs/evidence/private_capture_proof_2026-12-07.json`, 9/9 checks), and tested (`tests/test_tracing_capture.py`). 7-day retention is enforced by `scripts/purge_private_traces.py`. | Schedule the daily cleanup job on the developer machine. |
+| Evaluation harness | The latest [Practice evaluation](evals/results/2026-12-06.json) passed all 63 cases over three repeats. `evals/run.py` now has a `--spending-limit` hard stop (US$0.25 by default for `--model real`). | Save a real-model quality run (blocked on 7 December by the same OpenAI credit and Gemini free-tier limits) and compare rubric judgments with a manually reviewed sample. |
+| Cost and latency | The [OpenAI GPT-6 Luna report](reports/cost_report_2026-12-06.md) contains 20 measured runs per game and excludes each game's warm-up. The Markdown includes a measured Quiz panel optimization, and the README lists average costs. Fridge Wars now records one row per CrewAI provider call (`pantry`, `recipe`, `nutrition`, `verdict`), tested with a stubbed provider and proven live in the [Gemini per-call benchmark](docs/evidence/gemini_per_call_benchmark_2026-12-07.md). | The December 6 report predates per-call capture, so its Fridge Wars rows are still combined. A 20-run rerun was blocked on 7 December: the OpenAI organization ran out of credit, and the Gemini key is on the free tier (15 requests a minute and 500 a day; a full run needs about 819). Rerun `python report.py --runs 20` once the OpenAI credit is restored. |
+| HTTPS and security evidence | Compose HTTPS profile, secure cookie setup, server response-scan tests, and [SECURITY.md](SECURITY.md) are present. | Capture the required HTTP and HTTPS loopback screenshots with a disposable account and verify the live response scan. |
+| Developer build and grader files | Compose stack, [Start-AI-Arcade.bat](Start-AI-Arcade.bat), developer guide, and [arcade.json](arcade.json) are present. The launcher requires Docker Desktop. | Test from an empty clone and confirm the grader files are visible on GitHub. |
+| Player builds and GitHub submission | Windows and Linux packaging scripts and a release workflow are present. | This checkout has no commits or configured remote. Build and verify the Windows installer and Linux AppImage on clean systems, then publish them on the repository's Releases page. |
+
+Keep the real `.env`, API keys, local user data, and databases out of the repository. The checked-in Mansion fixtures supply the reproducible case for clean builds. The solution file is read by the judge and excluded from browser assets.
+
+## Verification run
+
+- Service tests passed for Gateway (21), Mansion (9), Kitchen (10), and Quiz (8). Root integration tests passed 19 checks. Its optional live-response scan was skipped.
+- The Windows startup script built all services in an isolated Docker project, detected the published port, and waited for a successful health check. The batch file's prerequisite check also passed.
+- Wrong-answer animation and the visible miss indicator were verified on a real quiz result in the browser.

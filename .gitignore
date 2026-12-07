@@ -1,0 +1,48 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+*/.venv/
+venv/
+*/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / Nuxt artifacts
+node_modules/
+app/node_modules/
+app/.nuxt/
+app/.output/
+dist/
+build/
+installer/Output/
+
+# Local databases & SQLite WAL/SHM files
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Runtime logs, local data & scratch benchmark/eval outputs
+# Final assessed deliverables (reports/summary.json, reports/cost_report_*.csv,
+# reports/cost_report_*.md, and evals/results/*.json) are intentionally tracked.
+logs/
+/data/
+*/data/
+!mystery/data/
+mystery/data/*
+!mystery/data/case.json
+!mystery/data/solution.json
+!mystery/data/case_files/
+runtime_data/
+*/runtime_data/
+reports/tmp/
+reports/scratch/
+reports/*.jsonl
+evals/results/tmp/

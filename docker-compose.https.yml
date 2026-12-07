@@ -1,0 +1,25 @@
+services:
+  gateway:
+    environment:
+      COOKIE_SECURE: "true"
+      SITE_URL: "https://localhost:${HTTPS_PORT:-8443}"
+      ALLOWED_ORIGIN: "https://localhost:${HTTPS_PORT:-8443}"
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:8080"
+      - "127.0.0.1:${HTTPS_PORT:-8443}:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_started
+    networks:
+      - arcade_net
+
+volumes:
+  caddy_data:
+  caddy_config:

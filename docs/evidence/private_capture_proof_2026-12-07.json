@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-06T23:32:59+00:00",
+  "request_id": "req_5c978822f2df",
+  "trace_id": "b07e391e6d7fb71cccdf15d75676aaac",
+  "model": "fake (Practice mode)",
+  "projects": {
+    "private": [
+      "ai-arcade-private"
+    ],
+    "routine": [
+      "ai-arcade"
+    ]
+  },
+  "private_observation": {
+    "name": "mystery.interrogate",
+    "input_redacted": "[{\"role\": \"system\", \"content\": \"You are a suspect in Midnight Mansion. Answer in character from public case facts only.\"}, {\"role\": \"user\", \"content\": \"Where were you at 22:45? (synthetic probe: I am [email], my key is [key], answer key {\\\"correct\\\": [hidden]})\"}]",
+    "output": "I spent the entire evening cataloging books in the study, Detective. I heard a door slam around eleven, nothing more.",
+    "metadata": {
+      "capture": "developer-private",
+      "request_id": "req_5c978822f2df",
+      "retries": 0,
+      "scope.name": "ai-arcade",
+      "resourceAttributes.service.name": "ai-arcade-mystery",
+      "attributes.langfuse.observation.cost_details": {
+        "total": 0
+      },
+      "attributes.langfuse.observation.usage_details": {
+        "input": 0,
+        "output": 0
+      },
+      "attributes.langfuse.observation.model.name": "fake",
+      "attributes.langfuse.observation.type": "generation"
+    }
+  },
+  "routine_observation": {
+    "name": "mystery.interrogate",
+    "has_input": false,
+    "has_output": false
+  },
+  "checks": {
+    "private and routine keys belong to different projects": true,
+    "private project received the call": true,
+    "private capture holds the prompt and reply": true,
+    "private capture is marked developer-private": true,
+    "email redacted in capture": true,
+    "API-key-shaped string redacted in capture": true,
+    "answer key hidden in capture": true,
+    "routine project received the same call": true,
+    "routine trace has no prompt or reply": true
+  },
+  "passed": true
+}

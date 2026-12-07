@@ -1,0 +1,143 @@
+{
+  "title": "The Blackthorn Manor Gala",
+  "suspects": [
+    {
+      "id": "s1",
+      "name": "Lady Clara Vance",
+      "role": "Heiress",
+      "voice": "Crisp, guarded, speaks in short upper-class sentences.",
+      "alibi": "Claims she stayed on the ballroom balcony watching the fireworks from 22:30 to 23:15.",
+      "knows": [
+        "Lord Blackthorn argued with Victor Hale about dissolving the shipping firm.",
+        "She saw Dr. Mercer carry a leather medical satchel toward the pantry corridor at 22:45."
+      ],
+      "hides": [
+        "She slipped into the study earlier at 21:50 to read the revised will draft on the desk."
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "Dr. Julian Mercer",
+      "role": "Family Physician",
+      "voice": "Measured, clinical, chooses words carefully and deflects with medical jargon.",
+      "alibi": "Says he was cataloging herbal tinctures in the conservatory until midnight.",
+      "knows": [
+        "Lord Blackthorn suffered from mild arrhythmia and took nightly chamomile tea.",
+        "Foxglove in the conservatory contains natural cardiac glycosides."
+      ],
+      "hides": [
+        "He owed massive gambling debts that Lord Blackthorn threatened to report to the medical board."
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "Arthur Pendelton",
+      "role": "Head Butler",
+      "voice": "Formal, observant, apologetic when mentioning household lapses.",
+      "alibi": "States he was overseeing dessert plating in the main kitchen from 22:20 to 23:20.",
+      "knows": [
+        "He brewed fresh chamomile tea in the pantry at 22:30 and left the tray unattended for five minutes.",
+        "One brass cufflink had gone missing from the guest coatrack earlier that evening."
+      ],
+      "hides": [
+        "He secretly borrowed a silver letter opener from the study to open an envelope addressed to the solicitor."
+      ]
+    },
+    {
+      "id": "s4",
+      "name": "Evelyn Cross",
+      "role": "Art Restorer",
+      "voice": "Sharp, defensive, speaks quickly when her professional reputation is questioned.",
+      "alibi": "Says she was inspecting portrait lighting in the gallery all evening.",
+      "knows": [
+        "Victor Hale was furious about a delayed port valuation.",
+        "Someone entered the conservatory wearing muddy garden boots around 22:40."
+      ],
+      "hides": [
+        "She forged a provenance entry in the gallery ledger to hide a substituted oil painting."
+      ]
+    },
+    {
+      "id": "s5",
+      "name": "Victor Hale",
+      "role": "Business Partner",
+      "voice": "Blunt, impatient, speaks like a cross-examining executive.",
+      "alibi": "Claims he was taking an overseas telephone call on the east terrace at 22:45.",
+      "knows": [
+        "Lord Blackthorn planned to sign a firm dissolution notice the next morning.",
+        "He noticed a faint bitter almond or herbaceous scent near the study doorway at 23:05."
+      ],
+      "hides": [
+        "He pocketed a torn page from the firm ledger during an earlier argument in the study."
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "Study",
+      "clues": [
+        {
+          "id": "c1",
+          "text": "A spilled porcelain chamomile teacup beside the armchair emits a sharp, bitter herbal odor."
+        },
+        {
+          "id": "c2",
+          "text": "A torn brass cufflink rests near the hearth rug next to ashes of a burned envelope."
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "name": "Conservatory",
+      "clues": [
+        {
+          "id": "c3",
+          "text": "Crushed purple foxglove petals lie beside a damp garden trowel on the potting bench."
+        },
+        {
+          "id": "c4",
+          "text": "A mud-stained leather glove is tucked behind a fern planter near the side door."
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "name": "Gallery",
+      "clues": [
+        {
+          "id": "c5",
+          "text": "A forged provenance ledger is hidden inside an easel drawer with fresh ink corrections."
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "name": "Pantry",
+      "clues": [
+        {
+          "id": "c6",
+          "text": "A discarded glass vial labeled 'Digitalis extract' is wrapped inside a damp linen napkin in the bin."
+        }
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "id": "w1",
+      "name": "Silver Letter Opener"
+    },
+    {
+      "id": "w2",
+      "name": "Poisoned Tea (Digitalis Vial)"
+    },
+    {
+      "id": "w3",
+      "name": "Heavy Brass Candlestick"
+    },
+    {
+      "id": "w4",
+      "name": "Silk Bell-Pull Cord"
+    }
+  ]
+}

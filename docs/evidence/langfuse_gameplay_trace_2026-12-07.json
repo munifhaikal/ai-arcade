@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-06T20:12:31+00:00",
+  "arcade": "https://localhost:8443",
+  "langfuse": "http://localhost:3000",
+  "request_id": "req_becfab811d30",
+  "expected_trace_id": "f7bc56ab783f890ca2fa1475f6e6b222",
+  "action": "POST /api/games/mystery/games/{id}/ask",
+  "langfuse_trace": {
+    "trace_id": "f7bc56ab783f890ca2fa1475f6e6b222",
+    "observations": [
+      {
+        "name": "mystery.interrogate",
+        "type": "GENERATION",
+        "service": "ai-arcade-mystery",
+        "metadata_request_id": "req_becfab811d30",
+        "model": "fake",
+        "usage": {
+          "input": 171,
+          "output": 20,
+          "total": 191
+        },
+        "has_input": false,
+        "has_output": false
+      }
+    ]
+  },
+  "gateway_log_events": [
+    "http_request"
+  ],
+  "mystery_log_events": [
+    "http_request",
+    "model_call"
+  ],
+  "checks": {
+    "trace found in Langfuse by request-derived ID": true,
+    "observation metadata carries the same request_id": true,
+    "generation span for mystery.interrogate": true,
+    "no prompt or reply text in the routine trace": true,
+    "gateway log has the request_id": true,
+    "mystery log has the request_id": true,
+    "routine logs exclude the player's question text": true
+  },
+  "passed": true
+}

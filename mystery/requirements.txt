@@ -1,0 +1,11 @@
+python-dotenv==1.1.0
+pytest==8.3.5
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+httpx==0.28.1
+pydantic==2.11.4
+langchain==1.5.2
+langchain-core==1.9.0
+langchain-openai==1.8.6
+langgraph==1.2.25
+langgraph-checkpoint-sqlite==3.1.3

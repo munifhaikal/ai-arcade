@@ -1,0 +1,21 @@
+{
+  "name": "ai-arcade-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview --port 3100",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "nuxt": "^4.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "^5.8.0",
+    "vue-tsc": "^2.2.0"
+  }
+}

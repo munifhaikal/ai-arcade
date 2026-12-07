@@ -1,0 +1,194 @@
+x-langfuse: &langfuse
+  ARCADE_LANGFUSE_DOCKER: "true"
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+  LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-}
+  LANGFUSE_HOST: ${LANGFUSE_HOST:-}
+  LANGFUSE_CAPTURE_PROMPTS: ${LANGFUSE_CAPTURE_PROMPTS:-}
+  LANGFUSE_PRIVATE_PUBLIC_KEY: ${LANGFUSE_PRIVATE_PUBLIC_KEY:-}
+  LANGFUSE_PRIVATE_SECRET_KEY: ${LANGFUSE_PRIVATE_SECRET_KEY:-}
+  LANGFUSE_PRIVATE_BASE_URL: ${LANGFUSE_PRIVATE_BASE_URL:-}
+
+x-model-settings: &model-settings
+  LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+  LLM_MODEL: ${LLM_MODEL:-}
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_BASE_URL: ${LLM_BASE_URL:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  GEMINI_MODEL: ${GEMINI_MODEL:-}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-arcade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arcade}
+      POSTGRES_DB: ${POSTGRES_DB:-arcade}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-arcade} -d ${POSTGRES_DB:-arcade}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - arcade_net
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - arcade_net
+
+  mailpit:
+    image: axllent/mailpit:v1.24
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - arcade_net
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+      LLM_MODEL: ${LLM_MODEL:-fake}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      OPENAI_API_KEY_CONFIGURED: ${OPENAI_API_KEY:+true}
+      GEMINI_API_KEY_CONFIGURED: ${GEMINI_API_KEY:+true}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://arcade:arcade@postgres:5432/arcade}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-in-env-32bytes-min}
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-dev-only-internal-secret-change-in-env}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-noreply@ai-arcade.local}
+      RESET_EMAIL_ENABLED: ${RESET_EMAIL_ENABLED:-true}
+      SITE_URL: ${SITE_URL:-http://localhost:3100}
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-http://localhost:3100}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      MYSTERY_URL: http://mystery:8301
+      KITCHEN_URL: http://kitchen:8302
+      QUIZ_URL: http://quiz:8303
+      SERVICE_NAME: gateway
+      DAILY_MODEL_TOKENS: ${DAILY_MODEL_TOKENS:-}
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8300}:8300"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+      mystery:
+        condition: service_started
+      kitchen:
+        condition: service_started
+      quiz:
+        condition: service_started
+    networks:
+      - arcade_net
+
+  mystery:
+    build:
+      context: .
+      dockerfile: mystery/Dockerfile
+    environment:
+      <<: [*langfuse, *model-settings]
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-0}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-0}
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-dev-only-internal-secret-change-in-env}
+      SERVICE_NAME: mystery
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+      MYSTERY_DATA_DIR: /app/data
+      CALL_LOG_PATH: /app/runtime_data/calls.sqlite3
+    ports:
+      - "127.0.0.1:${MYSTERY_PORT:-8301}:8301"
+    volumes:
+      - mystery_data:/app/data
+      - ./runtime_data:/app/runtime_data
+    networks:
+      - arcade_net
+
+  kitchen:
+    build:
+      context: .
+      dockerfile: kitchen/Dockerfile
+    environment:
+      <<: [*langfuse, *model-settings]
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-0}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-0}
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-dev-only-internal-secret-change-in-env}
+      SERVICE_NAME: kitchen
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+      CALL_LOG_PATH: /app/runtime_data/calls.sqlite3
+      CREWAI_TRACING_ENABLED: "false"
+      OTEL_SDK_DISABLED: "true"
+      CREWAI_TESTING: "true"
+    ports:
+      - "127.0.0.1:${KITCHEN_PORT:-8302}:8302"
+    volumes:
+      - ./runtime_data:/app/runtime_data
+    networks:
+      - arcade_net
+
+  quiz:
+    build:
+      context: .
+      dockerfile: quiz/Dockerfile
+    environment:
+      <<: [*langfuse, *model-settings]
+      PRICE_INPUT_PER_M: ${PRICE_INPUT_PER_M:-0}
+      PRICE_OUTPUT_PER_M: ${PRICE_OUTPUT_PER_M:-0}
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-dev-only-internal-secret-change-in-env}
+      SERVICE_NAME: quiz
+      GATEWAY_INTERNAL_URL: http://gateway:8300
+      CALL_LOG_PATH: /app/runtime_data/calls.sqlite3
+    ports:
+      - "127.0.0.1:${QUIZ_PORT:-8303}:8303"
+    volumes:
+      - ./runtime_data:/app/runtime_data
+    networks:
+      - arcade_net
+
+  web:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    environment:
+      NUXT_GATEWAY_URL: http://gateway:8300
+      PORT: "3100"
+      HOST: "0.0.0.0"
+      NITRO_PORT: "3100"
+      NITRO_HOST: "0.0.0.0"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3100}:3100"
+    depends_on:
+      gateway:
+        condition: service_started
+    networks:
+      - arcade_net
+
+volumes:
+  postgres_data:
+  mystery_data:
+
+networks:
+  arcade_net:
+    driver: bridge

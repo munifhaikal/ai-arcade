@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-06T20:07:20+00:00",
+  "endpoint": "http://127.0.0.1:3100",
+  "steps": [
+    {
+      "player": "A",
+      "action": "mystery new game",
+      "status": 200
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 1",
+      "status": 200,
+      "budget_used_after": 189
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 2",
+      "status": 200,
+      "budget_used_after": 410
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 3",
+      "status": 200,
+      "budget_used_after": 663
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 4",
+      "status": 200,
+      "budget_used_after": 932
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 5",
+      "status": 200,
+      "budget_used_after": 1201
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 6",
+      "status": 200,
+      "budget_used_after": 1470
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 7",
+      "status": 200,
+      "budget_used_after": 1739
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 8",
+      "status": 200,
+      "budget_used_after": 2008
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 9",
+      "status": 200,
+      "budget_used_after": 2277
+    },
+    {
+      "player": "A",
+      "action": "mystery ask 10",
+      "status": 429,
+      "budget_used_after": 2277
+    },
+    {
+      "player": "A",
+      "action": "quiz new game #1",
+      "status": 200,
+      "code": null,
+      "budget_used_after": 2314
+    },
+    {
+      "player": "A",
+      "action": "quiz answer (runs parallel panel) #2",
+      "status": 429,
+      "code": "daily_budget_reached",
+      "budget_used_after": 2361
+    },
+    {
+      "player": "A",
+      "action": "kitchen background cook #1",
+      "cook_status": 200,
+      "job_status": "failed",
+      "job_error": {
+        "code": "daily_budget_reached",
+        "message": "You've used today's AI budget. Your games are saved; try again after the daily reset (midnight UTC) in about 3 h 52 min.",
+        "retry_after": 13960
+      },
+      "budget_used_after": 2433
+    },
+    {
+      "player": "B",
+      "action": "mystery ask 1",
+      "status": 200,
+      "budget_used_before": 0
+    }
+  ],
+  "daily_model_tokens": 2500,
+  "refusal": {
+    "status": 429,
+    "retry_after_header": "13960",
+    "code": "daily_budget_reached",
+    "message": "You've used today's AI budget. Your games are saved; try again after the daily reset (midnight UTC) in about 3 h 52 min."
+  },
+  "mystery_questions_used_after_refusal": 9,
+  "budget_A": {
+    "used": 2277,
+    "limit": 2500,
+    "remaining": 223,
+    "resets_in_seconds": 13958
+  },
+  "budget_A_final": {
+    "used": 2433,
+    "limit": 2500,
+    "remaining": 67,
+    "resets_in_seconds": 13957
+  },
+  "checks": {
+    "A eventually refused with 429": true,
+    "Retry-After header present (seconds to UTC midnight)": true,
+    "error code is daily_budget_reached": true,
+    "A's committed usage never exceeds the limit": true,
+    "the same budget covers Quiz, including the parallel panel": true,
+    "Kitchen background job refused with the budget reason": true,
+    "A's committed usage still within the limit after all games": true,
+    "B has an independent budget (starts at 0, ask allowed)": true
+  },
+  "passed": true
+}

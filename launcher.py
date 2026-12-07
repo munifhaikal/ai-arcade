@@ -20,7 +20,6 @@ import time
 import webbrowser
 from pathlib import Path
 
-import httpx
 
 def _resolve_root_dir() -> Path:
     if getattr(sys, "frozen", False):
@@ -36,6 +35,10 @@ if str(ROOT_DIR) not in sys.path:
 _gw_pkgs = ROOT_DIR / "pkgs" / "gateway"
 if _gw_pkgs.is_dir() and str(_gw_pkgs) not in sys.path:
     sys.path.insert(0, str(_gw_pkgs))
+
+# Third-party imports come after the path setup: in the Player build, httpx and the gateway's
+# dependencies live in the bundled pkgs/gateway folder, not in the launcher's own Python.
+import httpx  # noqa: E402
 
 from gateway import player_settings
 

@@ -126,7 +126,9 @@ class ServiceCluster:
         self._wait_ready()
         return self
 
-    def _wait_ready(self, timeout_s: float = 40.0) -> None:
+    def _wait_ready(self, timeout_s: float = 120.0) -> None:
+        # A fresh clone compiles CrewAI and Google ADK on first import, which can take over 40 s.
+        # The wait ends as soon as every service is healthy, so warm runs are not slowed.
         deadline = time.monotonic() + timeout_s
         pending = set(ALL_GAMES)
         while pending and time.monotonic() < deadline:

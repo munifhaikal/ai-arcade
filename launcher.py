@@ -82,6 +82,29 @@ def _service_python(service: str) -> tuple[Path, Path | None]:
     return Path(sys.executable), None
 
 
+def _package_path(pkg_dir: Path) -> str:
+    """PYTHONPATH for a bundled service: its packages folder plus the folders its .pth files list.
+
+    Packages are installed with ``pip --target``, and Python does not read .pth files in folders
+    that come from PYTHONPATH. pywin32 (needed by Quiz's MCP library on Windows) lists its own
+    folders (win32, win32/lib, pythonwin) only in pywin32.pth, so without this it cannot load.
+    """
+    entries = [str(ROOT_DIR), str(pkg_dir)]
+    for pth in sorted(pkg_dir.glob("*.pth")):
+        try:
+            lines = pth.read_text(encoding="utf-8", errors="ignore").splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            line = line.strip()
+            if not line or line.startswith("#") or line.split(None, 1)[0] == "import":
+                continue
+            folder = (pkg_dir / line).resolve()
+            if folder.is_dir() and str(folder) not in entries:
+                entries.append(str(folder))
+    return os.pathsep.join(entries)
+
+
 def _resolve_static_dir() -> Path | None:
     env_override = os.environ.get("PLAYER_STATIC_DIR", "").strip()
     if env_override:
@@ -190,7 +213,7 @@ def _wait_ready(urls: list[str], timeout_s: float = 35.0) -> None:
 def _open_browser_async(url: str) -> None:
     def _worker() -> None:
         try:
-            _wait_ready([f"{url}/api/health"], timeout_s=25.0)
+            _wait_ready([f"{url}/api/health"], timeout_s=60.0)
             webbrowser.open(url)
         except Exception:
             pass
@@ -303,7 +326,7 @@ def main() -> int:
             svc_env = dict(base_env)
             svc_env["SERVICE_NAME"] = service
             if pkg_dir is not None:
-                svc_env["PYTHONPATH"] = os.pathsep.join([str(ROOT_DIR), str(pkg_dir)])
+                svc_env["PYTHONPATH"] = _package_path(pkg_dir)
             proc = subprocess.Popen(
                 [
                     str(py),
@@ -329,7 +352,9 @@ def main() -> int:
                 f"http://{host}:{kitchen_port}/health",
                 f"http://{host}:{quiz_port}/health",
             ],
-            timeout_s=45.0,
+            # The first start after install is the slowest (CrewAI and ADK import thousands of
+            # files, and antivirus scans each one), so allow two minutes.
+            timeout_s=120.0,
         )
 
         # Now start gateway + static UI once all upstreams are ready
@@ -337,7 +362,7 @@ def main() -> int:
         gw_env = dict(base_env)
         gw_env["SERVICE_NAME"] = "gateway"
         if gw_pkg is not None:
-            gw_env["PYTHONPATH"] = os.pathsep.join([str(ROOT_DIR), str(gw_pkg)])
+            gw_env["PYTHONPATH"] = _package_path(gw_pkg)
         gw_proc = subprocess.Popen(
             [
                 str(gw_py),
@@ -357,7 +382,7 @@ def main() -> int:
         _assign_to_windows_job(job_handle, gw_proc.pid)
         procs.append(gw_proc)
 
-        _wait_ready([f"http://{host}:{web_port}/api/health"], timeout_s=30.0)
+        _wait_ready([f"http://{host}:{web_port}/api/health"], timeout_s=60.0)
 
         print(f"AI Arcade Player is running at {site_url}")
         print(f"Player data directory: {data_dir}")

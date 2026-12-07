@@ -68,8 +68,16 @@ if ($LeakHits) { throw "ERROR: Potential API key detected in Windows bundle!" }
 
 Write-Host "5/6 Building native AIArcade.exe launcher stub..."
 uv pip install --system pyinstaller | Out-Null
-pyinstaller --onefile --name AIArcade --distpath $StageDir --workpath (Join-Path $RepoRoot "build\pyinstaller_win") --specpath (Join-Path $RepoRoot "build") (Join-Path $RepoRoot "launcher.py") --clean --noconfirm
+# Folder mode, not --onefile: a one-file exe runs as two processes (unpacker + program), and killing
+# the outer one would leave the program and the games running. Folder mode is one process.
+$StubDist = Join-Path $RepoRoot "build\stub_dist"
+pyinstaller --onedir --name AIArcade --distpath $StubDist --workpath (Join-Path $RepoRoot "build\pyinstaller_win") --specpath (Join-Path $RepoRoot "build") (Join-Path $RepoRoot "installer\win_stub.py") --clean --noconfirm
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Copy-Item -Path (Join-Path $StubDist "AIArcade\*") -Destination $StageDir -Recurse -Force
+# The stub runs launcher.py with the bundled runtime; check both are really in the bundle.
+foreach ($needed in @("AIArcade.exe", "launcher.py", "python\python.exe")) {
+    if (-not (Test-Path (Join-Path $StageDir $needed))) { throw "ERROR: $needed missing from bundle." }
+}
 
 $iscc = Get-Command iscc -ErrorAction SilentlyContinue
 if (-not $iscc) {
